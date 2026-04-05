@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Date?</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffe6e6, #ffcccc);
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d4d;
+      font-size: 32px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background-color: #ff4d4d;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Date? ❤️</h1>
+
+  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+  <button id="noBtn" onclick="moveButton()">No 😢</button>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>Yayyy!! ❤️ I knew it 😍</h1>
+        <p>Now I owe you a date 😉</p>
+      `;
+    }
+
+    function moveButton() {
+      let button = document.getElementById("noBtn");
+
+      let maxX = window.innerWidth - button.offsetWidth;
+      let maxY = window.innerHeight - button.offsetHeight;
+
+      let x = Math.random() * maxX;
+      let y = Math.random() * maxY;
+
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
